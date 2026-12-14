@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0F14">
+  <title>VPN Portal - ဗီဒီယို လမ်းညွှန်</title>
+  <style>
+    :root {
+      --bg: #0B0F14;
+      --card: #121821;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #F3F6FA;
+      --muted: #9AA6B2;
+      --accent: #10B981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    header {
+      width: 100%;
+      text-align: center;
+      padding: 4px 0 2px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 999px;
+      padding: 4px 10px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    p.sub {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .player-wrap {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    video {
+      display: block;
+      width: 100%;
+      max-height: 78vh;
+      background: #000;
+      aspect-ratio: 9 / 16;
+    }
+    .tip {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="badge">VPN Portal Guide</span>
+      <h1>VPN Portal ဗီဒီယို လမ်းညွှန်</h1>
+      <p class="sub">Play ခလုတ်နှိပ်ပြီး အပြည့်အစုံ ကြည့်ရှုနိုင်ပါတယ်</p>
+    </header>
+    <div class="player-wrap">
+      <video controls playsinline preload="metadata" poster="poster.jpg">
+        <source src="tutorial.mp4" type="video/mp4">
+        သင့် browser မှာ ဗီဒီယိုဖွင့်မရပါက <a href="tutorial.mp4" style="color:#10B981;">ဒီမှာနှိပ်ပြီး ဖွင့်ပါ</a>။
+      </video>
+    </div>
+    <p class="tip">အသံမကြားရပါက ဗီဒီယိုအောက်ခြေက အသံခလုတ်ကို ဖွင့်ပေးပါ</p>
+  </main>
+</body>
+</html>
