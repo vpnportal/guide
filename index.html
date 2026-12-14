@@ -1,102 +1,362 @@
-<!DOCTYPE html>
-<html lang="my">
+<!doctype html>
+<html lang="my" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0B0F14">
-  <title>VPN Portal - ဗီဒီယို လမ်းညွှန်</title>
-  <style>
-    :root {
-      --bg: #0B0F14;
-      --card: #121821;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #F3F6FA;
-      --muted: #9AA6B2;
-      --accent: #10B981;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      min-height: 100%;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    main {
-      max-width: 440px;
-      margin: 0 auto;
-      padding: 16px 14px 28px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-    header {
-      width: 100%;
-      text-align: center;
-      padding: 4px 0 2px;
-    }
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      border-radius: 999px;
-      padding: 4px 10px;
-      margin-bottom: 8px;
-    }
-    h1 {
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-    p.sub {
-      margin-top: 4px;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .player-wrap {
-      width: 100%;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-    }
-    video {
-      display: block;
-      width: 100%;
-      max-height: 78vh;
-      background: #000;
-      aspect-ratio: 9 / 16;
-    }
-    .tip {
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.5;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPN Portal က စိတ်ချရလား | VPN Portal</title>
+<meta name="description" content="VPN Portal က စိတ်ချရလား — လက်တွေ့ အသုံးပြုပုံ ဗီဒီယို။">
+<meta property="og:title" content="VPN Portal က စိတ်ချရလား | VPN Portal">
+<meta property="og:description" content="VPN Portal က စိတ်ချရလား — လက်တွေ့ အသုံးပြုပုံ ဗီဒီယို။">
+<meta property="og:image" content="https://vpnportal.github.io/guide/poster.jpg">
+<meta name="theme-color" content="#F6F7F9">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-0.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-1.png">
+<link rel="apple-touch-icon" href="assets/icon-1.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --page: #F6F7F9;
+  --surface: #FFFFFF;
+  --surface-alt: #E9EBEF;
+  --border: #DCDFE4;
+  --border-strong: #CFD3DA;
+  --text: #16181D;
+  --text-2: #4A5059;
+  --text-3: #7B828C;
+  --accent: #22C55E;
+  --accent-ink: #15803D;
+  --accent-wash: #DCFCE7;
+  --on-accent: #FFFFFF;
+  --card-shadow: 0 2px 12px rgba(16, 24, 40, 0.05);
+  --overlay-2: rgba(22, 24, 29, 0.06);
+  --font: "Exo 2", "Noto Sans Myanmar VP", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 20px;
+  --pill: 999px;
+  --gutter: 16px;
+  --max: 1120px;
+  --t-state: 300ms;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--page);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+:lang(my), [lang="my"] {
+  letter-spacing: 0 !important;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent-ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+h1 { margin: 0 0 20px; font-weight: 800; color: var(--text); font-size: clamp(24px, 4vw, 38px); line-height: 1.4; }
+p { margin: 0 0 1em; color: var(--text-2); }
+.accent { color: var(--accent); }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(246, 247, 249, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.top-in { display: flex; align-items: center; gap: 20px; height: 64px; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-weight: 800;
+  font-size: 18px;
+  text-decoration: none !important;
+}
+.brand img { border-radius: 50%; box-shadow: 0 2px 8px rgba(16, 24, 40, 0.08); }
+.nav { display: flex; gap: 4px; margin-left: 12px; }
+.nav a {
+  color: var(--text-2);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 8px 12px;
+  border-radius: var(--pill);
+  text-decoration: none;
+}
+.nav a:hover { color: var(--text); background: var(--overlay-2); }
+.tools { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.menu {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 10px;
+}
+.menu span { display: block; height: 2px; background: var(--text); border-radius: 2px; }
+@media (max-width: 860px) {
+  .menu { display: inline-flex; }
+  .nav {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: 8px var(--gutter) 16px;
+    background: var(--page);
+    border-bottom: 1px solid var(--border);
+    margin: 0;
+  }
+  .nav.open { display: flex; }
+}
+
+.video-sec {
+  padding: 40px 0 56px;
+  text-align: center;
+}
+.player-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.phone-frame {
+  width: 100%;
+  max-width: 370px;
+  padding: 10px;
+  border-radius: 36px;
+  background: linear-gradient(145deg, #2a2d34, #0d0e12);
+  box-shadow: 0 26px 70px rgba(16, 24, 40, 0.18);
+}
+.video-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #050508;
+}
+.video-box video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #050508;
+}
+.play-overlay {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: rgba(5, 5, 8, 0.14);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: opacity 220ms var(--ease), background-color 220ms var(--ease);
+}
+.play-overlay:hover {
+  background: rgba(5, 5, 8, 0.22);
+}
+.play-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.play-btn {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 35%, var(--accent), var(--accent-ink) 75%);
+  color: #FFFFFF;
+  box-shadow: 0 0 0 10px rgba(34, 197, 94, 0.26), 0 14px 32px rgba(0, 0, 0, 0.36);
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
+}
+.play-overlay:hover .play-btn {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 14px rgba(34, 197, 94, 0.32), 0 18px 38px rgba(0, 0, 0, 0.42);
+}
+.play-overlay:active .play-btn {
+  transform: scale(0.96);
+}
+.play-btn svg {
+  width: 30px;
+  height: 30px;
+  margin-left: 4px;
+}
+.player-note {
+  font-size: 13.5px;
+  color: var(--text-3);
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .video-sec { padding: 20px 0 40px; }
+  h1 { font-size: clamp(22px, 6vw, 30px); margin-bottom: 16px; }
+  .phone-frame { max-width: 340px; border-radius: 30px; padding: 8px; }
+  .video-box { border-radius: 23px; }
+}
+
+.foot {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 52px 0 28px;
+  margin-top: 24px;
+}
+.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; }
+.foot-brand p { margin: 14px 0 0; max-width: 320px; font-size: 15px; }
+.foot nav { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.foot nav h4 { margin: 0 0 6px; font-size: 13px; color: var(--text-3); font-weight: 700; }
+.foot nav a { font-size: 15px; color: var(--text-2); overflow-wrap: anywhere; }
+.foot nav a:hover { color: var(--accent-ink); }
+.foot-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-3);
+}
+@media (max-width: 860px) {
+  .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .foot-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+</style>
 </head>
 <body>
-  <main>
-    <header>
-      <span class="badge">VPN Portal Guide</span>
-      <h1>VPN Portal ဗီဒီယို လမ်းညွှန်</h1>
-      <p class="sub">Play ခလုတ်နှိပ်ပြီး အပြည့်အစုံ ကြည့်ရှုနိုင်ပါတယ်</p>
-    </header>
-    <div class="player-wrap">
-      <video controls playsinline preload="metadata" poster="poster.jpg">
-        <source src="tutorial.mp4" type="video/mp4">
-        သင့် browser မှာ ဗီဒီယိုဖွင့်မရပါက <a href="tutorial.mp4" style="color:#10B981;">ဒီမှာနှိပ်ပြီး ဖွင့်ပါ</a>။
-      </video>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="https://vpnportal.github.io/#page-my">
+      <img alt="VPN Portal" width="34" height="34" src="assets/logo.png">
+      <span>VPN <b class="accent">Portal</b></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="https://vpnportal.github.io/#page-my-plans">Plans</a>
+      <a href="https://vpnportal.github.io/">ဒေါင်းလုဒ်</a>
+      <a href="https://vpnportal.github.io/#page-my-support">အကူအညီ</a>
+      <a href="https://vpnportal.github.io/#page-my-faq">မေးခွန်းများ</a>
+    </nav>
+    <div class="tools">
+      <button class="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
     </div>
-    <p class="tip">အသံမကြားရပါက ဗီဒီယိုအောက်ခြေက အသံခလုတ်ကို ဖွင့်ပေးပါ</p>
-  </main>
+  </div>
+</header>
+
+<main id="main">
+  <section class="video-sec">
+    <div class="wrap">
+      <h1>VPN Portal က စိတ်ချရလား</h1>
+      <div class="player-col">
+        <div class="phone-frame">
+          <div class="video-box">
+            <video id="v" controls playsinline preload="metadata" poster="poster.jpg">
+              <source src="tutorial.mp4" type="video/mp4">
+              သင့် browser တွင် ဗီဒီယို ဖွင့်မရပါ။
+            </video>
+            <button type="button" class="play-overlay" id="playBtn" aria-label="ဗီဒီယို ဖွင့်ရန်">
+              <span class="play-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.14-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+        <p class="player-note">အသံဖွင့်ပြီး ကြည့်ပါ · ၂ မိနစ် ၅၈ စက္ကန့်</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="https://vpnportal.github.io/#page-my">
+          <img alt="VPN Portal" width="34" height="34" src="assets/logo.png">
+          <span>VPN <b class="accent">Portal</b></span>
+        </a>
+        <p>မြန်ဆန်ပြီး လုံခြုံတဲ့ VPN။ မြန်မာ user တွေ သုံးပုံအတိုင်း လုပ်ထားပါတယ်။</p>
+      </div>
+      <nav aria-label="App">
+        <h4>App</h4>
+        <a href="https://vpnportal.github.io/#page-my-plans">Plans</a>
+        <a href="https://vpnportal.github.io/">ဒေါင်းလုဒ်</a>
+        <a href="https://vpnportal.github.io/#page-my-faq">မေးခွန်းများ</a>
+      </nav>
+      <nav aria-label="အကူအညီ">
+        <h4>အကူအညီ</h4>
+        <a href="https://vpnportal.github.io/#page-my-support">အကူအညီ</a>
+        <a href="https://vpnportal.github.io/#page-my-delete-account">အကောင့်ဖျက်ရန်</a>
+        <a href="mailto:vpnportalofficial@gmail.com">vpnportalofficial@gmail.com</a>
+      </nav>
+      <nav aria-label="စည်းကမ်းများ">
+        <h4>စည်းကမ်းများ</h4>
+        <a href="https://vpnportal.github.io/#page-my-privacy-policy">ကိုယ်ရေးအချက်အလက် မူဝါဒ</a>
+        <a href="https://vpnportal.github.io/#page-my-terms">ဝန်ဆောင်မှု စည်းမျဉ်း</a>
+      </nav>
+    </div>
+    <div class="foot-bar">
+      <span>&copy; 2026 VPN Portal</span>
+      <span>iOS · Android · macOS · Windows</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var menu = document.querySelector(".menu");
+  var nav = document.querySelector(".nav");
+  if (menu && nav) {
+    menu.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      menu.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+  var v = document.getElementById("v");
+  var btn = document.getElementById("playBtn");
+  if (v && btn) {
+    v.controls = false;
+    btn.addEventListener("click", function () {
+      v.controls = true;
+      btn.classList.add("hidden");
+      var p = v.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(function () { btn.classList.remove("hidden"); });
+      }
+    });
+    v.addEventListener("play", function () {
+      v.controls = true;
+      btn.classList.add("hidden");
+    });
+    v.addEventListener("ended", function () {
+      btn.classList.remove("hidden");
+    });
+  }
+})();
+</script>
 </body>
 </html>
